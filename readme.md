@@ -1,4 +1,4 @@
-# Sistema de Presença com Reconhecimento Facial
+# Sistema Inteligente de Presença Facial
 
 Sistema web desenvolvido com Flask e OpenCV para realizar reconhecimento facial e controle automático de presença em sala de aula.
 
