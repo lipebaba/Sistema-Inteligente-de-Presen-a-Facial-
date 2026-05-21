@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Editar Aluno
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="page-center">
+
+    <div class="form-card">
+
+        <div class="form-header">
+
+            <div class="form-icon orange-icon">
+                ✏
+            </div>
+
+            <div>
+
+                <h1>
+                    Editar Aluno
+                </h1>
+
+                <p>
+                    Atualize os dados do aluno
+                </p>
+
+            </div>
+
+        </div>
+
+        <form method="POST"
+              class="custom-form">
+
+            <label>
+                Nome do aluno
+            </label>
+
+            <input type="text"
+                   name="nome"
+                   value="{{ usuario[1] }}"
+                   required>
+
+            <button type="submit">
+
+                Salvar Alterações
+
+            </button>
+
+        </form>
+
+        <a href="/"
+           class="back-btn">
+
+            Voltar ao painel
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

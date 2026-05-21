@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Cadastro de Aluno
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="page-center">
+
+    <div class="modern-card">
+
+        <div class="modern-header">
+
+            <div class="modern-icon blue-icon">
+                👤
+            </div>
+
+            <div>
+
+                <h1>
+                    Cadastro de Aluno
+                </h1>
+
+                <p>
+                    Registre novos alunos no sistema facial
+                </p>
+
+            </div>
+
+        </div>
+
+        <form method="POST"
+              class="modern-form">
+
+            <label>
+                Nome do aluno
+            </label>
+
+            <input type="text"
+                   name="nome"
+                   placeholder="Digite o nome completo"
+                   required>
+
+            <button type="submit">
+
+                Cadastrar Aluno
+
+            </button>
+
+        </form>
+
+        <div class="info-box">
+
+            O rosto será capturado automaticamente
+            pela câmera ao finalizar o cadastro.
+
+        </div>
+
+        <a href="/"
+           class="back-btn">
+
+            Voltar ao painel
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

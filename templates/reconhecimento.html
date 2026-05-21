@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Reconhecimento Facial
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="page-center">
+
+    <div class="recognition-modern">
+
+        <div class="modern-header">
+
+            <div class="modern-icon purple-icon">
+                📷
+            </div>
+
+            <div>
+
+                <h1>
+                    Reconhecimento Facial
+                </h1>
+
+                <p>
+                    Sistema inteligente de presença automática
+                </p>
+
+            </div>
+
+        </div>
+
+        <form action="/reconhecimento"
+              method="POST"
+              class="modern-form">
+
+            <label>
+                Tempo da verificação
+            </label>
+
+            <select name="tempo"
+                    class="custom-select">
+
+                <option value="2">
+                    2 minutos
+                </option>
+
+                <option value="5"
+                        selected>
+                    5 minutos
+                </option>
+
+                <option value="10">
+                    10 minutos
+                </option>
+
+                <option value="15">
+                    15 minutos
+                </option>
+
+            </select>
+
+            <button type="submit">
+
+                Iniciar Reconhecimento
+
+            </button>
+
+        </form>
+
+        <div class="camera-box">
+
+            <img src="/video"
+                 alt="camera">
+
+        </div>
+
+        <div class="tempo-info">
+
+            Tempo atual:
+            {{ tempo_verificacao }} minutos
+
+        </div>
+
+        <a href="/"
+           class="back-btn">
+
+            Voltar ao painel
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

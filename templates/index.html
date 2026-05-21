@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Sistema de Presença Facial
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+
+    <header class="topbar">
+
+        <div>
+
+            <h1>
+                Painel do Professor
+            </h1>
+
+            <p>
+                Sistema Inteligente de Presença Facial
+            </p>
+
+        </div>
+
+        <div class="clock-box">
+
+            <span id="date"></span>
+
+            <h2 id="clock"></h2>
+
+        </div>
+
+    </header>
+
+    <div class="grid">
+
+        <div class="left-column">
+
+            <section class="main-card">
+
+                <div class="card-title">
+
+                    <div class="icon blue-icon">
+                        📷
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Controle de Verificação
+                        </h2>
+
+                        <p>
+                            Reconhecimento facial em tempo real
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="status-box">
+
+                    <span class="status-dot"></span>
+
+                    <span>
+                        Sistema online
+                    </span>
+
+                </div>
+
+                <div class="tempo-box">
+
+                    <h3>
+                        Duração da verificação
+                    </h3>
+
+                    <form action="/reconhecimento"
+                          method="POST">
+
+                        <select name="tempo"
+                                class="custom-select">
+
+                            <option value="2">
+                                2 minutos
+                            </option>
+
+                            <option value="5"
+                                    selected>
+                                5 minutos
+                            </option>
+
+                            <option value="10">
+                                10 minutos
+                            </option>
+
+                            <option value="15">
+                                15 minutos
+                            </option>
+
+                        </select>
+
+                        <button type="submit"
+                                class="start-btn">
+
+                            Iniciar Reconhecimento
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="progress-info">
+
+                    <span>
+                        Presença registrada
+                    </span>
+
+                    <strong>
+
+                        {{ presentes }} de {{ total }}
+
+                    </strong>
+
+                </div>
+
+                <div class="progress-container">
+
+                    <div class="progress-bar"
+                         id="progressBar">
+
+                    </div>
+
+                </div>
+
+                <div class="privacy-box">
+
+                    <strong>
+                        Privacidade:
+                    </strong>
+
+                    O sistema não armazena vídeos,
+                    apenas padrões matemáticos faciais.
+
+                </div>
+
+                <div class="home-actions">
+
+                    <a href="/cadastro">
+
+                        <button>
+
+                            Cadastrar Aluno
+
+                        </button>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <section class="lista">
+
+                <div class="lista-header">
+
+                    <div>
+
+                        <h2>
+                            Lista de Chamada
+                        </h2>
+
+                        <p>
+                            {{ total }} alunos cadastrados
+                        </p>
+
+                    </div>
+
+                </div>
+
+                {% if usuarios %}
+
+                    {% for usuario in usuarios %}
+
+                    <div class="aluno">
+
+                        <div class="aluno-info">
+
+                            <div class="avatar">
+
+                                {{ usuario[1][:2] }}
+
+                            </div>
+
+                            <div>
+
+                                <h3>
+
+                                    {{ usuario[1] }}
+
+                                </h3>
+
+                                <p>
+
+                                    ID:
+                                    {{ usuario[0] }}
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="acoes">
+
+                            {% if usuario[0] in presentes_ids %}
+
+                                <span class="presente">
+
+                                    Presente
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="aguardando">
+
+                                    Aguardando
+
+                                </span>
+
+                            {% endif %}
+
+                            <a href="/editar/{{ usuario[0] }}">
+
+                                <button class="edit-btn">
+
+                                    Editar
+
+                                </button>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty-box">
+
+                        Nenhum aluno cadastrado.
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+        <div class="right-column">
+
+            <aside class="side-card">
+
+                <div class="card-title">
+
+                    <div class="icon purple-icon">
+                        📄
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Relatório
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <div class="report-card green">
+
+                    <span>
+                        Presentes
+                    </span>
+
+                    <strong>
+
+                        {{ presentes }}
+
+                    </strong>
+
+                </div>
+
+                <div class="report-card red">
+
+                    <span>
+                        Ausentes
+                    </span>
+
+                    <strong>
+
+                        {{ ausentes }}
+
+                    </strong>
+
+                </div>
+
+                <div class="report-card blue">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong>
+
+                        {{ total }}
+
+                    </strong>
+
+                </div>
+
+                <div class="report-card orange">
+
+                    <span>
+                        Taxa de presença
+                    </span>
+
+                    <strong>
+
+                        {{ taxa }}%
+
+                    </strong>
+
+                </div>
+
+                <a href="/exportar">
+
+                    <button class="export-btn">
+
+                        Exportar Relatório
+
+                    </button>
+
+                </a>
+
+            </aside>
+
+            <section class="insights">
+
+                <div class="card-title">
+
+                    <div class="icon orange-icon">
+                        📊
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Insights
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                {% if taxa < 50 %}
+
+                <div class="alert red-alert">
+
+                    Taxa de presença abaixo de 50%.
+
+                </div>
+
+                {% endif %}
+
+                {% if ausentes > 0 %}
+
+                <div class="alert yellow-alert">
+
+                    {{ ausentes }}
+                    alunos aguardando verificação.
+
+                </div>
+
+                {% endif %}
+
+                {% if presentes > 0 %}
+
+                <div class="alert green-alert">
+
+                    Reconhecimento funcionando normalmente.
+
+                </div>
+
+                {% endif %}
+
+                <div class="alert blue-alert">
+
+                    Tempo atual da verificação:
+                    {{ tempo_verificacao }} minutos.
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function atualizarRelogio() {
+
+    const agora = new Date()
+
+    document.getElementById("clock").innerHTML =
+        agora.toLocaleTimeString()
+
+    document.getElementById("date").innerHTML =
+        agora.toLocaleDateString(
+            "pt-BR",
+            {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            }
+        )
+}
+
+setInterval(
+    atualizarRelogio,
+    1000
+)
+
+atualizarRelogio()
+
+let taxa = Number("{{ taxa }}")
+
+document.getElementById(
+    "progressBar"
+).style.width = taxa + "%"
+
+</script>
+
+</body>
+
+</html>
