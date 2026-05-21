@@ -21,6 +21,6 @@ Sistema web desenvolvido com Flask e OpenCV para realizar reconhecimento facial 
 * Dashboard moderno
 * Lista de chamada dinâmica
 * Relatórios de presença
-* Exportação CSV
+* Exportação TXT
 * Controle de tempo da verificação
 * Insights automáticos do sistema
